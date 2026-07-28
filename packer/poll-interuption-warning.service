@@ -1,0 +1,6 @@
+[Unit]
+Description=Poll interuption warning
+
+[Service]
+Type=oneshot
+ExecStart=/home/ec2-user/poll-interuption-warning.sh

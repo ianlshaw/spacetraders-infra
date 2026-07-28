@@ -1,0 +1,18 @@
+# /etc/systemd/system/spacetraders.service
+[Unit]
+Description=Spacetraders
+After=network-online.target
+Wants=network-online.target
+
+
+[Service]
+User=ec2-user
+Type=simple
+WorkingDirectory=/home/ec2-user/go-spacetrading
+ExecStart=/home/ec2-user/go-spacetrading/entrypoint-spacetraders.sh
+Restart=on-failure
+RestartSec=60
+ExecStopPost=/home/ec2-user/go-spacetrading/push-state.sh
+
+[Install]
+WantedBy=multi-user.target
