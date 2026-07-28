@@ -7,7 +7,7 @@ data "aws_ami" "example" {
   }
   filter {
     name   = "name"
-    values = ["go-spacetraders-7"]
+    values = ["go-spacetraders-11"]
   }
 }
 
