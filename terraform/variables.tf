@@ -7,5 +7,17 @@ variable "bucket_name" {
 variable "role_name" {
   description = "IAM role name"
   type        = string
-  default     = "ec2-s3-rw-role"
+  default     = "spacetraders-bucket-and-secrets"
+}
+
+variable "SecretsManagerRegion" {
+  description = "Region the secrets exist in"
+  type        = string
+  default     = "eu-west-2"
+}
+
+variable "SecretsManagerAccount" {
+  description = "Account the secrets exist in"
+  type        = string
+  default     = "246527059218"
 }
