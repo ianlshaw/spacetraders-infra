@@ -1,19 +1,20 @@
-data "aws_ami" "example" {
-  most_recent = true
-  owners      = ["self"]
-  filter {
-    name   = "architecture"
-    values = ["arm64"]
-  }
-  filter {
-    name   = "name"
-    values = ["go-spacetraders-11"]
-  }
-}
+#data "aws_ami" "example" {
+#  most_recent = true
+#  owners      = ["self"]
+#  filter {
+#    name   = "architecture"
+#    values = ["arm64"]
+#  }
+#  filter {
+#    name   = "name"
+#    values = ["spacetraders-1785270034"]
+#  }
+#}
 
 resource "aws_launch_template" "example" {
   name_prefix   = "example-lt-"
-  image_id      = data.aws_ami.example.id # replace with a real AMI
+#  image_id      = data.aws_ami.example.id # replace with a real AMI
+  image_id      = "ami-0c73fdcf194cec24c"
   instance_type = "t4g.nano"
   iam_instance_profile {
     arn = aws_iam_instance_profile.this.arn
@@ -33,8 +34,10 @@ resource "aws_autoscaling_group" "spot_singleton" {
         version            = "$Latest"
       }
 
-      override { instance_type = "t4g.micro" }
-      override { instance_type = "t4g.nano" }
+      override { instance_type = "t2.micro" }
+      override { instance_type = "t3.micro" }
+      override { instance_type = "t3a.micro" }
+
       
     }
 

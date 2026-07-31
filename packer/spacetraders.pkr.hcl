@@ -65,10 +65,18 @@ build {
     ]
   }
 
+  provisioner "shell" {
+    inline = [
+      "sudo yum install go -y"
+    ]
+  }
+
 
   provisioner "shell" {
     inline = [
-      "git clone https://github.com/ianlshaw/go-spacetrading.git"
+      "git clone https://github.com/ianlshaw/go-spacetrading.git",
+      "cd go-spacetrading",
+      "go mod download"
     ]
   }
 }
