@@ -61,7 +61,8 @@ data "aws_iam_policy_document" "update_agent_token_document" {
     actions = [
       "secretsmanager:UpdateSecret",
       "secretsmanager:GetSecretValue",
-      "secretsmanager:DescribeSecret"
+      "secretsmanager:DescribeSecret",
+      "secretsmanager:PutSecretValue"
     ]
     resources = [
       "arn:aws:secretsmanager:eu-west-2:246527059218:secret:spacetraders/agent-token-O666F2"

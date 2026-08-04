@@ -33,9 +33,9 @@ resource "aws_autoscaling_group" "spot_singleton" {
         launch_template_id = aws_launch_template.example.id
         version            = "$Latest"
       }
-      override { instance_type = "t3a.nano" }
-      override { instance_type = "t3.nano" }
-      override { instance_type = "t2.nano" }
+      override { instance_type = "t3a.micro" }
+      override { instance_type = "t3.micro" }
+      override { instance_type = "t2.micro" }
     }
 
     instances_distribution {
